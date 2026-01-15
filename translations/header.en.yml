@@ -4,11 +4,7 @@ navbar:
     items:
       screening: Screening
       team: Our team
-  references:
-    title: Our references
-    items:
-      media: Media
-      women: References from women
+      media: Media references
   contact:
     title: Contact
   quiz:

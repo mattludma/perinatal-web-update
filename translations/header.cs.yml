@@ -4,11 +4,7 @@ navbar:
     items:
       screening: Screening
       team: Náš tým
-  references:
-    title: Napsali o nás
-    items:
-      media: Média
-      women: Recenze uživatelek
+      media: Napsali o nás
   contact:
     title: Kontakt
   quiz:

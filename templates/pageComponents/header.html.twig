@@ -44,6 +44,7 @@
           <li data-aos="fade-left" data-aos-delay="150" tabindex="0">
             <ul>
               <li><a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>
+              <li><a href="{{ path('app_default_pageAction', {'slug':'o-nas'}) }}">{% trans %}navbar.about.items.media{% endtrans%}</a></li>
               <li>
                 <a
                   target="_blank"
@@ -59,7 +60,9 @@
           {% else %}
             <li data-aos="fade-left" data-aos-delay="150" tabindex="0">
               <ul>
-                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>              <li>
+                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>
+                <li><a href="{{ path('app_default_pageAction', {'slug':'o-nas'}) }}">{% trans %}navbar.about.items.media{% endtrans%}</a></li>
+                <li>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
@@ -72,13 +75,6 @@
               <a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}">{% trans %}navbar.about.title{% endtrans%}</a>
             </li>
           {% endif %}
-          <li data-aos="fade-left" data-aos-delay="300" tabindex="0">
-            <ul>
-              <li><a href="{{ path('app_default_pageAction', {'slug':'o-nas'}) }}#media">{% trans %}navbar.references.items.media{% endtrans%}</a></li>
-              <li><a href="{{ path('app_default_pageAction', {'slug':'o-nas'}) }}#recenze-uzivatelek">{% trans %}navbar.references.items.women{% endtrans%}</a></li>
-            </ul>
-            <a href="{{ path('app_default_pageAction', {'slug':'o-nas'}) }}">{% trans %}navbar.references.title{% endtrans%}</a>
-          </li>
           <li data-aos="fade-left" data-aos-delay="450" tabindex="0"><a href="{{ path('app_default_pageAction', {'slug':'kontakt'}) }}">{% trans %}navbar.contact.title{% endtrans%}</a></li>
         </ul>
         <ul class="nav--right">
