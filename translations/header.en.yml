@@ -3,8 +3,6 @@ navbar:
     title: About the project
     items:
       screening: Screening
-      location: Where project takes place
-      origin: Project origins
       team: Our team
   references:
     title: Our references

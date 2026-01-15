@@ -44,19 +44,30 @@
           <li data-aos="fade-left" data-aos-delay="150" tabindex="0">
             <ul>
               <li><a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>
-              <li><a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}#kde-projekt-probiha">{% trans %}navbar.about.items.location{% endtrans%}</a></li>
-              <li><a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}#vznik-projektu">{% trans %}navbar.about.items.origin{% endtrans%}</a></li>
-              <li><a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}#tym">{% trans %}navbar.about.items.team{% endtrans%}</a></li>
+              <li>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.nudz.cz/vyzkum/centrum-perinatalniho-dusevniho-zdravi/nas-tym"
+                >
+                  {% trans %}navbar.about.items.team{% endtrans%}
+                </a>
+              </li>
             </ul>
             <a href="{{ path('app_default_pageAction', {'slug':'o-projektu'}) }}">{% trans %}navbar.about.title{% endtrans%}</a>
           </li>
           {% else %}
             <li data-aos="fade-left" data-aos-delay="150" tabindex="0">
               <ul>
-                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>
-                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#kde-projekt-probiha">{% trans %}navbar.about.items.location{% endtrans%}</a></li>
-                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#vznik-projektu">{% trans %}navbar.about.items.origin{% endtrans%}</a></li>
-                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#tym">{% trans %}navbar.about.items.team{% endtrans%}</a></li>
+                <li><a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}#screening">{% trans %}navbar.about.items.screening{% endtrans%}</a></li>              <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.nudz.cz/vyzkum/centrum-perinatalniho-dusevniho-zdravi/nas-tym"
+                  >
+                    {% trans %}navbar.about.items.team{% endtrans%}
+                  </a>
+                </li>
               </ul>
               <a href="{{ path('app_default_pageAction', {'slug':'about-project'}) }}">{% trans %}navbar.about.title{% endtrans%}</a>
             </li>

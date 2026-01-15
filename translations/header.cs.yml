@@ -3,8 +3,6 @@ navbar:
     title: O projektu
     items:
       screening: Screening
-      location: Kde projekt probíhá
-      origin: Vznik projektu
       team: Náš tým
   references:
     title: Napsali o nás
