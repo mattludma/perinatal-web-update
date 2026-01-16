@@ -61,9 +61,9 @@ providers:
     title: Pro blízké
     button: Otevřít téma
 
-mobile:
-  title: Naučte se, jak pracovat s depresivními a úzkostnými myšlenkami.
-  text: Našim cílem je, aby péče o perinatální duševní zdraví byla dostupná co nejvíce lidem. Proto jsme vyvinuli mobilní aplikaci Kogito, která obsahuje prvky kognitivně-behaviorální terapie, relaxační techniky a podporu od jiných žen.
+# mobile:
+#  title: Naučte se, jak pracovat s depresivními a úzkostnými myšlenkami.
+#  text: Našim cílem je, aby péče o perinatální duševní zdraví byla dostupná co nejvíce lidem. Proto jsme vyvinuli mobilní aplikaci Kogito, která obsahuje prvky kognitivně-behaviorální terapie, relaxační techniky a podporu od jiných žen.
 
 reviews:
   title: Kde se o nás mluví

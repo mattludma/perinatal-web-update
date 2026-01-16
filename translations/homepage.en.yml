@@ -61,9 +61,9 @@ providers:
     title: For loved ones
     button: Open the topic
 
-mobile:
-  title: Learn how to work with depressive and anxious thoughts.
-  text: Our goal is to make perinatal mental health care accessible to as many people as possible. That's why we developed the Kogito mobile app, which incorporates elements of cognitive behavioural therapy, support from other women and relaxation techniques.
+# mobile:
+#  title: Learn how to work with depressive and anxious thoughts.
+#  text: Our goal is to make perinatal mental health care accessible to as many people as possible. That's why we developed the Kogito mobile app, which incorporates elements of cognitive behavioural therapy, support from other women and relaxation techniques.
 
 reviews:
   title: Where we're talked about
