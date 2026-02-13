@@ -35,3 +35,4 @@ public/build/img/*
 ###< symfony/phpunit-bridge ###
 
 /.env
+*perinatal-web-update.zip

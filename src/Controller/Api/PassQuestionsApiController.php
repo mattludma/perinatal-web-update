@@ -13,13 +13,10 @@ use JMS\Serializer\SerializerBuilder;
 final class PassQuestionsApiController extends AbstractController
 {
   public const ResultA = '<p>Výborně! Dle Vašich odpovědí, to vypadá, že aktuálně není úzkost nebo strach Vaším nepřítelem.</p>';
-  public const ResultB = '<p>Dle Vašich odpovědí, to vypadá, že aktuálně je Váš hlavní nepřítel úzkost a příznaky s ní spojené. Zkuste pracovat s aplikací <a href="https://kogito.cz/" target="_blank">Kogito</a>, ta Vám může pomoci pracovat na Vašich myšlenkách a emocích a jejich tělesných příznacích. Také se naučíme, jak správně relaxovat a poznáte, jak podobnou situaci prožívaly jiné ženy.</p>
-                <p>V případě potřeby koukněte na web <a href="https://usmevmamy.cz" target="_blank">usmevmamy.cz</a> nebo kontaktujte peer konzultantky přímo na <a href="https://centru-um.cz" target="_blank">centr-um.cz</a>.</p>';
+  public const ResultB = '<p>Dle Vašich odpovědí, to vypadá, že aktuálně je Váš hlavní nepřítel úzkost a příznaky s ní spojené.
+    <p>V případě potřeby koukněte na web <a href="https://www.opatruj.se/pecuj-o-sebe" target="_blank">Opatruj se</a> od Národního ústavu duševního zdraví nebo kontaktujte svého praktického lékaře.</p>';
   public const ResultC = '<p>Dle Vašich odpovědí, to vypadá, že aktuálně je Váš hlavní nepřítel silná úzkost a příznaky s ní spojené. Pokud Vy nebo Vaše okolí cítíte, že Vám úzkosti silně ovlivňují Vaše každodenní bytí, doporučujeme vyhledat konzultaci u odborníka ve Vašem okolí. Váš praktický lékař by Vám měl pomoci někoho najít.</p>
-                <p>V případě potřeby koukněte na web <a href="https://usmevmamy.cz" target="_blank">usmevmamy.cz</a> nebo kontaktujte peer konzultantky přímo na <a href="https://centru-um.cz" target="_blank">centr-um.cz</a>.</p>
-                <p>Nebojte, nejste na to teď ale sama.</p>
-                <p>Již teď můžete začít pracovat s aplikací <a href="https://kogito.cz/" target="_blank">Kogito</a>.  Naučíte se, jak pracovat na Vašich myšlenkách, emocích a tělesných projevech úzkosti.  Dále budete mít možnost pravidelně relaxovat a také poznáte, jak podobné příznaky prožívaly jiné ženy.</p>';
-
+    <p>V případě potřeby koukněte na web <a href="https://www.opatruj.se/pecuj-o-sebe" target="_blank">Opatruj se</a> od Národního ústavu duševního zdraví nebo kontaktujte svého praktického lékaře.</p>';
   /**
    * @Route("/api/pass", methods={"POST"})
    */
