@@ -87,8 +87,8 @@
 {#  <script type="text/javascript">Loader.load();</script>#}
 </head>
 <body>
-  <script defer src="build/js/libs/cookieconsent.js"></script>
-  <script defer src="build/js/libs/cookieconsent-init.js"></script>
+<script defer src="{{ asset('/build/js/libs/cookieconsent.js') }}"></script>
+<script defer src="{{ asset('/build/js/libs/cookieconsent-init.js') }}"></script>
 
 {% block header %}
   {% include 'pageComponents/header.html.twig' %}
