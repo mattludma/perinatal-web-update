@@ -72,10 +72,10 @@ reviews:
 support:
   text: It couldn't have been done without your support. Thank you.
 
-videoHero:
-  title:
-    0: How we help
-    1: Take a look how screening and program Mum supports Mum (Máma podporuje mámu) looks like
+#videoHero:
+#  title:
+#    0: How we help
+#    1: Take a look how screening and program Mum supports Mum (Máma podporuje mámu) looks like
 
 videoSection:
   title:

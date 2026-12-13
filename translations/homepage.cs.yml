@@ -72,10 +72,10 @@ reviews:
 support:
   text: Bez vaší podpory by to nešlo. Děkujeme.
 
-videoHero:
-  title:
-    0: Jak pomáháme
-    1: Podívejte se jak screening a program Máma podporuje mámu vypadá
+#videoHero:
+#  title:
+#    0: Jak pomáháme
+#    1: Podívejte se jak screening a program Máma podporuje mámu vypadá
 
 videoSection:
   title:
