@@ -31,7 +31,7 @@ abstract class BaseComponent
     {
         $this->fileUploader = $fileUploader;
         $this->fileResizer = $fileResizer;
-        $this->request = $requestStack->getMasterRequest();
+        $this->request = $requestStack->getMainRequest();
     }
 
     public abstract function getTemplateName(): string;

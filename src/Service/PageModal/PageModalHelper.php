@@ -27,7 +27,7 @@ class PageModalHelper extends AbstractExtension
         $this->registry = $registry;
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return array(
             new TwigFunction('displayModal',

@@ -11,9 +11,9 @@ use App\Entity\Page;
 use App\Form\SeoParamsType;
 use App\Service\ComponentManager;
 use Knp\Menu\ItemInterface as MenuItemInterface;
-use phpDocumentor\Reflection\Type;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\AdminInterface;
+use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
@@ -24,9 +24,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 final class PageAdmin extends AbstractAdmin
 {
-    /** @var Page */
-    protected $subject;
-
     CONST LABELS = array(
         'handle'              => 'Identifikátor',
         'slug'                => 'URL',
@@ -40,26 +37,27 @@ final class PageAdmin extends AbstractAdmin
         'action'              => 'Akce'
     );
 
-    protected $datagridValues = [
-        '_page'       => 1,
-        '_per_page'   => 32,
-        '_sort_order' => 'ASC',
-        '_sort_by'    => 'position',
-    ];
+    protected function configureDefaultSortValues(array &$sortValues): void
+    {
+        $sortValues[DatagridInterface::PAGE] = 1;
+        $sortValues[DatagridInterface::PER_PAGE] = 32;
+        $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
+        $sortValues[DatagridInterface::SORT_BY] = 'position';
+    }
 
     /**
      * @var ManagerRegistry
      */
     private $registry;
 
-    public function __construct(string $code, string $class, string $baseControllerName, ManagerRegistry $registry)
+    public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($code, $class, $baseControllerName);
+        parent::__construct();
 
         $this->registry = $registry;
     }
 
-    protected function configureSideMenu(MenuItemInterface $menu, $action, AdminInterface $childAdmin = null)
+    protected function configureTabMenu(MenuItemInterface $menu, string $action, ?AdminInterface $childAdmin = null): void
     {
         if (!$childAdmin && !in_array($action, ['edit', 'show'])) {
             return;
@@ -104,7 +102,7 @@ final class PageAdmin extends AbstractAdmin
             ->add('enabled', null, [
                 'label' => self::LABELS['enabled']
             ])
-            ->add('_action', null, [
+            ->add(ListMapper::NAME_ACTIONS, null, [
                 'actions' => [
                     'edit' => [],
                     'list' => ['template' => 'admin/link.html.twig'],
@@ -123,13 +121,13 @@ final class PageAdmin extends AbstractAdmin
             ])
         ;
 
-        if ($this->subject->isEnableChangeHandle()) {
+        if ($this->getSubject()->isEnableChangeHandle()) {
             $formMapper->add('handle', null, [
                 'label' => 'Identifikátor stránky (nikde se nezobrazuje, použitý v kódu, musí být jedinečný)'
             ]);
         }
 
-        if ($this->subject->isEnableChangeSlug()) {
+        if ($this->getSubject()->isEnableChangeSlug()) {
             $formMapper->add('slug', null, [
                 'label' => 'Jméno v URL (část za /), nepoužívat mezery, diakritiku, slova oddělovat pomlčkama'
             ]);
@@ -155,7 +153,7 @@ final class PageAdmin extends AbstractAdmin
         $formMapper->end();
 
 
-        if($this->subject->getId() === null){
+        if($this->getSubject()->getId() === null){
             $formMapper->with('Prvotní přidání do menu');
 
             $formMapper
@@ -171,7 +169,7 @@ final class PageAdmin extends AbstractAdmin
             $formMapper->end();
         }
 
-        if (!$this->subject->isEnableChangingComponents()) {
+        if (!$this->getSubject()->isEnableChangingComponents()) {
             $formMapper->with('Textový obsah stránky');
 
             $formMapper
@@ -180,7 +178,7 @@ final class PageAdmin extends AbstractAdmin
                 ))
                 ->add('textContent', null, [
                     'label' => 'Obsah stránky',
-                    'enableEditor' => true,
+                    'attr' => ['class' => 'ckeditor'],
                 ]);
 
             $formMapper->end();
@@ -228,7 +226,7 @@ final class PageAdmin extends AbstractAdmin
             ]);
     }
 
-    public function prePersist($page)
+    protected function prePersist(object $page): void
     {
         // just to be sure lol
         if($page instanceof Page)

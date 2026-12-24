@@ -5,7 +5,7 @@ namespace App\Service;
 
 
 use App\Interfaces\Resendable;
-use Doctrine\ORM\Event\LifecycleEventArgs;
+use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -47,9 +47,9 @@ class ResenderService
     $this->emailLogger = $emailLogger;
   }
 
-  public function postPersist(LifecycleEventArgs $args)
+  public function postPersist(PostPersistEventArgs $args)
   {
-    $entity = $args->getEntity();
+    $entity = $args->getObject();
 
     if($entity instanceof Resendable)
       {

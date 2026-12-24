@@ -53,7 +53,7 @@ class MenuItem
 
   /**
    * @var array
-   * @ORM\Column(name="name_translated", type="json_array")
+   * @ORM\Column(name="name_translated", type="json")
    */
   private $nameTranslated = array();
 
@@ -71,7 +71,7 @@ class MenuItem
 
   /**
    * @var array
-   * @ORM\Column(name="target_href_translated", type="json_array")
+   * @ORM\Column(name="target_href_translated", type="json")
    */
   private $targetHrefTranslated = array();
 

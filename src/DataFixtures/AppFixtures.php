@@ -26,9 +26,8 @@ use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Persistence\ObjectManager;
-use Symfony\Bundle\FrameworkBundle\Templating\Helper\AssetsHelper;
 use Symfony\Component\Asset\Packages;
-use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Twig\Environment;
 
 class AppFixtures extends Fixture
@@ -36,20 +35,20 @@ class AppFixtures extends Fixture
   private $encoder;
   private $packages;
 
-  public function __construct(UserPasswordEncoderInterface $encoder, Packages $packages)
+  public function __construct(UserPasswordHasherInterface $encoder, Packages $packages)
   {
     $this->encoder = $encoder;
     $this->packages = $packages;
   }
 
-  public function load(ObjectManager $manager)
+  public function load(ObjectManager $manager): void
   {
     $user = new User();
     $user->setUsername('admin');
     $user->setUsernameCanonical('admin');
     $user->setEmail('admin@mountainlift.cz');
     $user->setEmailCanonical('admin@mountainlift.cz');
-    $user->setPassword($this->encoder->encodePassword($user, 'test'));
+    $user->setPassword($this->encoder->hashPassword($user, 'test'));
     $user->setRoles(array('ROLE_SUPER_ADMIN'));
 
     $manager->persist($user);

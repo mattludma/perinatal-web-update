@@ -10,10 +10,11 @@ use App\Service\ComponentManager;
 use Knp\Menu\ItemInterface as MenuItemInterface;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Admin\AdminInterface;
+use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Route\RouteCollection;
+use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -29,23 +30,24 @@ final class ComponentAdmin extends AbstractAdmin
         'action' =>'Akce'
     );
 
-    protected $datagridValues = [
-        '_page' => 1,
-        '_per_page' => 32,
-        '_sort_order' => 'ASC',
-        '_sort_by' => 'position',
-    ];
+    protected function configureDefaultSortValues(array &$sortValues): void
+    {
+        $sortValues[DatagridInterface::PAGE] = 1;
+        $sortValues[DatagridInterface::PER_PAGE] = 32;
+        $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
+        $sortValues[DatagridInterface::SORT_BY] = 'position';
+    }
 
     private $componentManager;
 
-    public function __construct(string $code, string $class, string $baseControllerName, ComponentManager $componentManager)
+    public function __construct(ComponentManager $componentManager)
     {
-        parent::__construct($code, $class, $baseControllerName);
+        parent::__construct();
 
         $this->componentManager = $componentManager;
     }
 
-    protected function configureRoutes(RouteCollection $collection)
+    protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         if ($this->isChild()) {
             $collection->remove('create');
@@ -73,7 +75,7 @@ final class ComponentAdmin extends AbstractAdmin
             ->add('enabled', null, [
                 'label' => self::LABELS['enabled']
             ])
-            ->add('_action', null, [
+            ->add(ListMapper::NAME_ACTIONS, null, [
                 'actions' => [
                     'edit' => [],
                 ],
@@ -119,7 +121,7 @@ final class ComponentAdmin extends AbstractAdmin
             ;
     }
 
-    public function preUpdate($component)
+    protected function preUpdate(object $component): void
     {
         // just to be sure lol
         if($component instanceof Component)
@@ -128,7 +130,7 @@ final class ComponentAdmin extends AbstractAdmin
         }
     }
 
-    public function prePersist($component)
+    protected function prePersist(object $component): void
     {
         // just to be sure lol
         if($component instanceof Component)

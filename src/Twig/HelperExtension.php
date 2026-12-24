@@ -44,10 +44,10 @@ class HelperExtension extends AbstractExtension
     $this->router = $router;
     $this->componentManager = $componentManager;
     $this->registry = $registry;
-    $this->masterRequest = $requestStack->getMasterRequest();
+    $this->masterRequest = $requestStack->getMainRequest();
   }
 
-  public function getFunctions()
+  public function getFunctions(): array
   {
     return array(
       new TwigFunction('generatePathToPage', array($this, 'generatePathToPage')),

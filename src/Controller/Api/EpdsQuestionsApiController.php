@@ -8,7 +8,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
-use JMS\Serializer\SerializerBuilder;
 
 final class EpdsQuestionsApiController extends AbstractController
 {
@@ -25,7 +24,6 @@ final class EpdsQuestionsApiController extends AbstractController
    */
   public function __invoke(Request $request): JsonResponse
   {
-    $serializer = SerializerBuilder::create()->build();
 
     $values = [];
     for ($i = 1; $i <= 10; $i++) {
@@ -33,7 +31,7 @@ final class EpdsQuestionsApiController extends AbstractController
     }
 
     if ((int)$values[10] === 3){
-      return new JsonResponse($serializer->serialize(self::ResultD,'json'));
+      return new JsonResponse(json_encode(self::ResultD));
     }
 
     $totalPoints = 0;
@@ -42,13 +40,13 @@ final class EpdsQuestionsApiController extends AbstractController
     }
 
     if ($totalPoints < 10) {
-      return new JsonResponse($serializer->serialize(self::ResultA,'json'));
+      return new JsonResponse(json_encode(self::ResultA));
     }
 
     if($totalPoints < 19) {
-      return new JsonResponse($serializer->serialize(self::ResultB,'json'));
+      return new JsonResponse(json_encode(self::ResultB));
     }
 
-    return new JsonResponse($serializer->serialize(self::ResultC,'json'));
+    return new JsonResponse(json_encode(self::ResultC));
   }
 }

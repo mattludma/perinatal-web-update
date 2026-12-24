@@ -26,13 +26,12 @@ sonata_admin:
       object_permissions: [ VIEW, EDIT, DELETE, UNDELETE, OPERATOR, MASTER, OWNER ]
 
     options:
-        legacy_twig_text_extension: false
-        title_mode: single_text
+        logo_content: text
+        skin: skin-blue
 
     assets:
         extra_stylesheets:
           - bundles/sonatatranslation/css/sonata-translation.css
-          - bundles/sonataadmin/vendor/admin-lte/dist/css/skins/skin-blue.min.css
 
     templates:
         layout: adminOverrides/adminLayout.html.twig

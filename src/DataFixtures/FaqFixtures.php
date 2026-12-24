@@ -9,7 +9,7 @@ use Doctrine\Persistence\ObjectManager;
 
 class FaqFixtures extends Fixture
 {
-    public function load(ObjectManager $manager)
+    public function load(ObjectManager $manager): void
     {
       $faq1 = $this->createFaq('Lorem ipsum dolor sit amet, consectetuer adipiscing elit.');
       $faq2 = $this->createFaq('Lorem ipsum dolor sit amet, consectetuer adipiscing elit.');

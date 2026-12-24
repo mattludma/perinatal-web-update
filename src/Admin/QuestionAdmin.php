@@ -6,23 +6,25 @@ namespace App\Admin;
 
 use App\Constant\Contact\QuestionStatus;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
+use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Route\RouteCollection;
+use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 
 final class QuestionAdmin extends AbstractAdmin
 {
-    protected $datagridValues = [
-        '_page'       => 1,
-        '_per_page'   => 32,
-        '_sort_order' => 'ASC',
-        '_sort_by'    => 'added',
-    ];
+    protected function configureDefaultSortValues(array &$sortValues): void
+    {
+        $sortValues[DatagridInterface::PAGE] = 1;
+        $sortValues[DatagridInterface::PER_PAGE] = 32;
+        $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
+        $sortValues[DatagridInterface::SORT_BY] = 'added';
+    }
 
-    protected function configureRoutes(RouteCollection $collection)
+    protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
     }
@@ -57,7 +59,7 @@ final class QuestionAdmin extends AbstractAdmin
             ->add('getStatusText', null, array(
                 'label' => 'Stav'
             ))
-            ->add('_action', null, [
+            ->add(ListMapper::NAME_ACTIONS, null, [
                 'label' => 'Akce',
                 'actions' => [
                     'show' => [],

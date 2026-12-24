@@ -5,5 +5,9 @@ sonata_user:
 
   class:
     user: App\Application\Sonata\UserBundle\Entity\User
-    group: App\Application\Sonata\UserBundle\Entity\Group
 
+  # "Forgotten password" e-mails, sent with symfony/mailer (MAILER_DSN)
+  resetting:
+    email:
+      address: "%env(MAILER_USER_ADDRESS)%"
+      sender_name: "%env(MAILER_USER_SENDER_NAME)%"

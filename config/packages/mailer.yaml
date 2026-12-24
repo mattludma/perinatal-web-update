@@ -1,3 +1,10 @@
+parameters:
+    # Fallbacks used when the variables are not defined in the environment / .env files.
+    # Symfony Mailer is only used for the admin "forgotten password" e-mail (SonataUserBundle).
+    env(MAILER_DSN): 'sendmail://default'
+    env(MAILER_USER_ADDRESS): 'noreply@example.com'
+    env(MAILER_USER_SENDER_NAME): 'CMS'
+
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'

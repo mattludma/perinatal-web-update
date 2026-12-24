@@ -8,7 +8,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
-use JMS\Serializer\SerializerBuilder;
 
 final class PassQuestionsApiController extends AbstractController
 {
@@ -22,7 +21,6 @@ final class PassQuestionsApiController extends AbstractController
    */
   public function __invoke(Request $request): JsonResponse
   {
-    $serializer = SerializerBuilder::create()->build();
     $values = [];
     for ($i = 1; $i <= 31; $i++) {
       $values[$i] = $request->get('pass-question-'.$i);
@@ -34,13 +32,13 @@ final class PassQuestionsApiController extends AbstractController
     }
 
     if ($totalPoints < 21) {
-      return new JsonResponse($serializer->serialize(self::ResultA,'json'));
+      return new JsonResponse(json_encode(self::ResultA));
     }
 
     if($totalPoints < 42) {
-      return new JsonResponse($serializer->serialize(self::ResultB,'json'));
+      return new JsonResponse(json_encode(self::ResultB));
     }
 
-    return new JsonResponse($serializer->serialize(self::ResultC,'json'));
+    return new JsonResponse(json_encode(self::ResultC));
   }
 }

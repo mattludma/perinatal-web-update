@@ -9,7 +9,7 @@ use App\Entity\Page;
 use App\Form\Contact\QuestionType;
 use App\Service\LocaleService;
 use App\Service\ResenderService;
-use Swift_Mailer;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,6 +18,12 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class DefaultController extends AbstractController
 {
+  private $registry;
+
+  public function __construct(ManagerRegistry $registry)
+  {
+    $this->registry = $registry;
+  }
 
   /**
    * @Route("", name="app_default_default")
@@ -32,7 +38,7 @@ class DefaultController extends AbstractController
    */
   public function sitemapAction(): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
     $pages = $em->getRepository(Page::class)->findBy(array(
       'enabled' => true,
     ));
@@ -50,7 +56,7 @@ class DefaultController extends AbstractController
    */
   public function contactPageAction(Request $request): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlug($request->getLocale(), 'kontakt');
 
@@ -77,7 +83,7 @@ class DefaultController extends AbstractController
    */
   public function pageAction(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlug($request->getLocale(), $slug);
@@ -96,7 +102,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForWomen(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forWomen', true);
@@ -115,7 +121,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForWomenPostpartum(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forWomenPostpartum', true);
@@ -134,7 +140,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForWomenPregnancy(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forWomenPregnancy', true);
@@ -153,7 +159,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForProfessionals(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forProfessionals', true);
@@ -172,7 +178,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForProfessionalsPostpartum(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forProfessionalsPostpartum', true);
@@ -191,7 +197,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForProfessionalsPregnancy(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forProfessionalsPregnancy', true);
@@ -210,7 +216,7 @@ class DefaultController extends AbstractController
    */
   public function pageActionForLovedOnes(Request $request, string $slug): Response
   {
-    $em = $this->getDoctrine()->getManager();
+    $em = $this->registry->getManager();
 
     /** @var Page $page */
     $page = $em->getRepository(Page::class)->findByLocaleAndSlugAndCustomParam($request->getLocale(), $slug, 'forLovedOnes', true);

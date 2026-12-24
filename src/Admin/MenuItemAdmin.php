@@ -9,11 +9,13 @@ use App\Entity\MenuItem;
 use App\Form\Item\TranslatableProperty;
 use App\Form\Menu\MenuItemType;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
+use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
+use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Form\Type\CollectionType;
-use Sonata\AdminBundle\Route\RouteCollection;
+use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -26,28 +28,29 @@ final class MenuItemAdmin extends AbstractAdmin
   /** @var array */
   private $appLocales;
 
-  protected $datagridValues = [
-    '_page'       => 1,
-    '_per_page'   => 32,
-    '_sort_order' => 'ASC',
-    '_sort_by'    => 'position',
-  ];
+  protected function configureDefaultSortValues(array &$sortValues): void
+  {
+    $sortValues[DatagridInterface::PAGE] = 1;
+    $sortValues[DatagridInterface::PER_PAGE] = 32;
+    $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
+    $sortValues[DatagridInterface::SORT_BY] = 'position';
+  }
 
   /**
    * MenuItemAdmin constructor.
    */
-  public function __construct($code, $class, $baseControllerName, string $defaultLocale = 'cs', string $appLocales = 'cs')
+  public function __construct(string $defaultLocale = 'cs', string $appLocales = 'cs')
   {
-    parent::__construct($code, $class, $baseControllerName);
+    parent::__construct();
 
     $this->defaultLocale = $defaultLocale;
     $this->appLocales = explode('|', $appLocales);
   }
 
 
-  public function createQuery($context = 'list')
+  protected function configureQuery(ProxyQueryInterface $query): ProxyQueryInterface
   {
-    $query = parent::createQuery();
+    $query = parent::configureQuery($query);
 
     $query->andWhere(
       "{$query->getRootAliases()[0]}.parent is null"
@@ -56,7 +59,7 @@ final class MenuItemAdmin extends AbstractAdmin
     return $query;
   }
 
-  public function preUpdate($object)
+  protected function preUpdate(object $object): void
   {
     if ($object instanceof MenuItem) {
       /** @var MenuItem $subMenuItem */
@@ -68,7 +71,7 @@ final class MenuItemAdmin extends AbstractAdmin
     }
   }
 
-  protected function configureRoutes(RouteCollection $collection)
+  protected function configureRoutes(RouteCollectionInterface $collection): void
   {
     if ($this->isChild()) {
       $collection->remove('export');
@@ -91,7 +94,7 @@ final class MenuItemAdmin extends AbstractAdmin
       ->add('position', null, array(
         'label' => 'Pozice (čim vyšší tím níže)'
       ))
-      ->add('_action', null, [
+      ->add(ListMapper::NAME_ACTIONS, null, [
         'label'   => 'Akce',
         'actions' => [
           'edit'   => [],

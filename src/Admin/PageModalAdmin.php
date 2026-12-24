@@ -25,11 +25,14 @@ final class PageModalAdmin extends AbstractAdmin
 {
   private $fileUploader;
 
-  protected $translationDomain = 'pageModal';
-
-  public function __construct(string $code, string $class, string $baseControllerName, FileUploader $fileUploader)
+  protected function configure(): void
   {
-    parent::__construct($code, $class, $baseControllerName);
+    $this->setTranslationDomain('pageModal');
+  }
+
+  public function __construct(FileUploader $fileUploader)
+  {
+    parent::__construct();
 
     $this->fileUploader = $fileUploader;
   }
@@ -53,7 +56,7 @@ final class PageModalAdmin extends AbstractAdmin
       ->add('end')
       ->add('enable')
       ->add('type')
-      ->add('_action', null, [
+      ->add(ListMapper::NAME_ACTIONS, null, [
         'actions' => [
           'show' => [],
           'edit' => [],
@@ -173,13 +176,13 @@ final class PageModalAdmin extends AbstractAdmin
     ;
   }
 
-  public function preUpdate($pageModal)
+  protected function preUpdate(object $pageModal): void
   {
     $this->manageFileUpload($pageModal);
     $this->generatePageModalId($pageModal);
   }
 
-  public function prePersist($pageModal)
+  protected function prePersist(object $pageModal): void
   {
     $this->manageFileUpload($pageModal);
     $this->generatePageModalId($pageModal);

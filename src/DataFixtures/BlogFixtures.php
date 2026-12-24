@@ -13,7 +13,7 @@ use Doctrine\Persistence\ObjectManager;
 class BlogFixtures extends Fixture
 {
 
-    public function load(ObjectManager $manager)
+    public function load(ObjectManager $manager): void
     {
         $blogCategory = new BlogCategory();
         $blogCategory->setNameCs('OBECNÉ');

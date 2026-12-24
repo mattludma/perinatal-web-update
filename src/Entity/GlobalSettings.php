@@ -37,7 +37,7 @@ class GlobalSettings
 
   /**
    * @var array
-   * @ORM\Column(name="enabled_languages", type="json_array")
+   * @ORM\Column(name="enabled_languages", type="json")
    */
   private $enabledLanguages = array();
 

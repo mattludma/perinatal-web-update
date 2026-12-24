@@ -7,16 +7,16 @@ parameters:
   locale: 'cs'
   app_locales: 'cs|en'
 
-  editor_file_upload_folder: '%kernel.root_dir%/../public/uploads/'
+  editor_file_upload_folder: '%kernel.project_dir%/public/uploads/'
   editor_file_upload_url: '/uploads/'
 
   file_resizer_setting:
-    base_dir: '%kernel.root_dir%/../public'
-    target_path: '%kernel.root_dir%/../public/uploads'
+    base_dir: '%kernel.project_dir%/public'
+    target_path: '%kernel.project_dir%/public/uploads'
     web_path: '/uploads'
 
   file_uploader_setting:
-    target_path: '%kernel.root_dir%/../public/uploads'
+    target_path: '%kernel.project_dir%/public/uploads'
     web_path: '/uploads'
 
 services:
@@ -71,19 +71,15 @@ services:
 
     App\Admin\PageAdmin:
       class: App\Admin\PageAdmin
-      arguments: [ ~, App\Entity\Page, App\Controller\PageAdminController, '@doctrine' ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Stránky' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Page, controller: App\Controller\PageAdminController, manager_type: orm, group: 'Obsah', label: 'Stránky' }
       calls:
         - [ addChild, [ '@App\Admin\ComponentAdmin','page' ] ]
 
     App\Admin\ComponentAdmin:
       class: App\Admin\ComponentAdmin
-      arguments: [ ~, App\Entity\Component, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Obsah stránky' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Component, manager_type: orm, group: 'Obsah', label: 'Obsah stránky' }
 
     App\Service\ComponentManager:
       class: App\Service\ComponentManager
@@ -91,26 +87,20 @@ services:
 
     App\Admin\MenuAdmin:
       class: App\Admin\MenuAdmin
-      arguments: [ ~, App\Entity\Menu, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Menu' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Menu, manager_type: orm, group: 'Obsah', label: 'Menu' }
       calls:
         - [ addChild, [ '@App\Admin\MenuItemAdmin','menu' ] ]
 
     App\Admin\MenuItemAdmin:
       class: App\Admin\MenuItemAdmin
-      arguments: [ ~, App\Entity\MenuItem, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Položka menu' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\MenuItem, manager_type: orm, group: 'Obsah', label: 'Položka menu' }
 
     App\Admin\CommonComponentAdmin:
       class: App\Admin\CommonComponentAdmin
-      arguments: [ ~, App\Entity\Component, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Globální komponenty' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Component, manager_type: orm, group: 'Obsah', label: 'Globální komponenty' }
 
     App\Form\Item\TranslatableProperty:
       class: App\Form\Item\TranslatableProperty
@@ -118,28 +108,20 @@ services:
 
     App\Admin\FrequentlyAskedQuestionAdmin:
       class: App\Admin\FrequentlyAskedQuestionAdmin
-      arguments: [ ~, App\Entity\Content\FrequentlyAskedQuestion, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'FAQ' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Content\FrequentlyAskedQuestion, manager_type: orm, group: 'Obsah', label: 'FAQ' }
 
     App\Admin\GlobalSettingsAdmin:
       class: App\Admin\GlobalSettingsAdmin
-      arguments: [ ~, App\Entity\GlobalSettings, App\Controller\GlobalSettingsAdminController, '@App\Service\GlobalSettingsService' ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Nastavení', label: 'Nastavení aplikace' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\GlobalSettings, controller: App\Controller\GlobalSettingsAdminController, manager_type: orm, group: 'Nastavení', label: 'Nastavení aplikace' }
 
     App\Admin\QuestionAdmin:
       class: App\Admin\QuestionAdmin
-      arguments: [ ~, App\Entity\Contact\Question, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Formuláře' , label: 'Otázky' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\Contact\Question, manager_type: orm, group: 'Formuláře' , label: 'Otázky' }
 
     App\Admin\PageModalAdmin:
       class: App\Admin\PageModalAdmin
-      arguments: [ ~, App\Entity\PageModal\PageModal, ~ ]
       tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Obsah', label: 'Modaly' }
-      public: true
+        - { name: sonata.admin, model_class: App\Entity\PageModal\PageModal, manager_type: orm, group: 'Obsah', label: 'Modaly' }

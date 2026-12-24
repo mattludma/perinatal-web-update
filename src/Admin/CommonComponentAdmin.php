@@ -8,10 +8,12 @@ use App\Entity\Component;
 use App\Form\AdminComponentDataType;
 use App\Service\ComponentManager;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
+use Sonata\AdminBundle\Datagrid\DatagridInterface;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
+use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Route\RouteCollection;
+use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 
@@ -26,25 +28,26 @@ final class CommonComponentAdmin extends AbstractAdmin
         'action' =>'Akce'
     );
 
-    protected $datagridValues = [
-        '_page' => 1,
-        '_per_page' => 32,
-        '_sort_order' => 'ASC',
-        '_sort_by' => 'position',
-    ];
+    protected function configureDefaultSortValues(array &$sortValues): void
+    {
+        $sortValues[DatagridInterface::PAGE] = 1;
+        $sortValues[DatagridInterface::PER_PAGE] = 32;
+        $sortValues[DatagridInterface::SORT_ORDER] = 'ASC';
+        $sortValues[DatagridInterface::SORT_BY] = 'position';
+    }
 
     private $componentManager;
 
-    public function __construct(string $code, string $class, string $baseControllerName, ComponentManager $componentManager)
+    public function __construct(ComponentManager $componentManager)
     {
-        parent::__construct($code, $class, $baseControllerName);
+        parent::__construct();
 
         $this->componentManager = $componentManager;
     }
 
-    public function createQuery($context = 'list')
+    protected function configureQuery(ProxyQueryInterface $query): ProxyQueryInterface
     {
-        $query = parent::createQuery();
+        $query = parent::configureQuery($query);
 
         $query->andWhere(
             "{$query->getRootAliases()[0]}.page is null"
@@ -58,7 +61,7 @@ final class CommonComponentAdmin extends AbstractAdmin
     {
     }
 
-    protected function configureRoutes(RouteCollection $collection)
+    protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
         $collection->remove('delete');
@@ -75,7 +78,7 @@ final class CommonComponentAdmin extends AbstractAdmin
                 'label' => self::LABELS['data'],
                 'template' => 'admin/custom.html.twig'
             ])
-            ->add('_action', null, [
+            ->add(ListMapper::NAME_ACTIONS, null, [
                 'actions' => [
                     'edit' => [],
                 ],
@@ -98,7 +101,7 @@ final class CommonComponentAdmin extends AbstractAdmin
     {
     }
 
-    public function preUpdate($component)
+    protected function preUpdate(object $component): void
     {
         // just to be sure lol
         if($component instanceof Component)
@@ -107,7 +110,7 @@ final class CommonComponentAdmin extends AbstractAdmin
         }
     }
 
-    public function prePersist($component)
+    protected function prePersist(object $component): void
     {
         // just to be sure lol
         if($component instanceof Component)

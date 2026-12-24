@@ -46,7 +46,7 @@ class Component
     private $type;
 
     /**
-     * @ORM\Column(type="json_array")
+     * @ORM\Column(type="json")
      */
     private $data = [];
 

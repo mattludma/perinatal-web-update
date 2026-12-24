@@ -16,7 +16,10 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
 final class FrequentlyAskedQuestionAdmin extends AbstractAdmin
 {
-    protected $translationDomain = 'frequentlyAskedQuestion';
+    protected function configure(): void
+    {
+        $this->setTranslationDomain('frequentlyAskedQuestion');
+    }
 
     protected function configureDatagridFilters(DatagridMapper $datagridMapper): void
     {
@@ -35,7 +38,7 @@ final class FrequentlyAskedQuestionAdmin extends AbstractAdmin
     {
         $listMapper
             ->add('questionCs')
-            ->add('_action', null, [
+            ->add(ListMapper::NAME_ACTIONS, null, [
                 'actions' => [
                     'show' => [],
                     'edit' => [],

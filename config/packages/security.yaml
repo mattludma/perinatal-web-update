@@ -1,64 +1,54 @@
 security:
+    enable_authenticator_manager: true
+
+    password_hashers:
+        Sonata\UserBundle\Model\UserInterface: auto
+
     # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
     providers:
-        fos_userbundle:
-          id: fos_user.user_provider.username
-    encoders:
-        FOS\UserBundle\Model\UserInterface: bcrypt
+        sonata_user_bundle:
+            id: sonata.user.security.user_provider
 
     role_hierarchy:
         ROLE_PARTNER: [ ROLE_USER ]
         ROLE_ADMIN: [ ROLE_USER, ROLE_SONATA_ADMIN ]
         ROLE_SUPER_ADMIN: [ ROLE_ADMIN, ROLE_ALLOWED_TO_SWITCH ]
-        SONATA:
 
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         admin:
+            lazy: true
             pattern: /admin(.*)
+            provider: sonata_user_bundle
             context: user
             form_login:
-                provider: fos_userbundle
-                login_path: /admin/login
+                login_path: sonata_user_admin_security_login
+                check_path: sonata_user_admin_security_check
                 use_forward: false
-                check_path: /admin/login_check
                 failure_path: null
                 default_target_path: sonata_admin_dashboard
             logout:
-                path: /admin/logout
-                target: /admin/login
-            anonymous: true
+                path: sonata_user_admin_security_logout
+                target: sonata_user_admin_security_login
         main:
+            lazy: true
             pattern: .*
+            provider: sonata_user_bundle
             context: user
-            form_login:
-                provider: fos_userbundle
-                login_path: /prihlaseni
-                use_forward: false
-                check_path: /prihlaseni
-                failure_path: null
-            logout: true
-            anonymous: true
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#firewalls-authentication
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
 
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        # Admin login page needs to be accessed without credential
-        - { path: ^/admin/login$, role: IS_AUTHENTICATED_ANONYMOUSLY }
-        - { path: ^/admin/logout$, role: IS_AUTHENTICATED_ANONYMOUSLY }
-        - { path: ^/admin/login_check$, role: IS_AUTHENTICATED_ANONYMOUSLY }
-        - { path: ^/admin/resetting, role: IS_AUTHENTICATED_ANONYMOUSLY }
+        # Admin login and password reset pages need to be accessed without credential
+        - { path: ^/admin/login$, role: PUBLIC_ACCESS }
+        - { path: ^/admin/logout$, role: PUBLIC_ACCESS }
+        - { path: ^/admin/login_check$, role: PUBLIC_ACCESS }
+        - { path: ^/admin/resetting, role: PUBLIC_ACCESS }
 
         - { path: ^/admin/, role: [ ROLE_ADMIN, ROLE_SONATA_ADMIN ] }
-        - { path: ^/.*, role: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/.*, role: PUBLIC_ACCESS }
 
 acl:
   connection: default
