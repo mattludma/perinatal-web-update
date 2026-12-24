@@ -27,14 +27,5 @@ public/build/img/*
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
-
-###> symfony/phpunit-bridge ###
-.phpunit
-.phpunit.result.cache
-/phpunit.xml
-###< symfony/phpunit-bridge ###
-
 /.env
 *perinatal-web-update.zip
-
-/composer.phar
