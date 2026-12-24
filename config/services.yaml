@@ -137,27 +137,6 @@ services:
         - { name: sonata.admin, manager_type: orm, group: 'Formuláře' , label: 'Otázky' }
       public: true
 
-    App\Admin\Blog\BlogCategoryAdmin:
-      class: App\Admin\Blog\BlogCategoryAdmin
-      arguments: [ ~, App\Entity\Blog\BlogCategory, ~ ]
-      tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Blog', label: 'Kategorie' }
-      public: true
-
-    App\Admin\Blog\BlogArticleAdmin:
-      class: App\Admin\Blog\BlogArticleAdmin
-      arguments: [ ~, App\Entity\Blog\BlogArticle, ~ ]
-      tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Blog', label: 'Články' }
-      public: true
-
-    App\Admin\Blog\BlogAuthorAdmin:
-      class: App\Admin\Blog\BlogAuthorAdmin
-      arguments: [ ~, App\Entity\Blog\BlogAuthor, ~ ]
-      tags:
-        - { name: sonata.admin, manager_type: orm, group: 'Blog', label: 'Autoři' }
-      public: true
-
     App\Admin\PageModalAdmin:
       class: App\Admin\PageModalAdmin
       arguments: [ ~, App\Entity\PageModal\PageModal, ~ ]

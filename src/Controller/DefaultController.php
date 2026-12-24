@@ -4,7 +4,6 @@
 namespace App\Controller;
 
 
-use App\Entity\Blog\BlogArticle;
 use App\Entity\Contact\Question;
 use App\Entity\Page;
 use App\Form\Contact\QuestionType;
@@ -38,16 +37,11 @@ class DefaultController extends AbstractController
       'enabled' => true,
     ));
 
-    $blogArticles = $em->getRepository(BlogArticle::class)->findBy(array(
-      'enable' => true
-    ));
-
     $response = new Response();
     $response->headers->add(array('Content-Type' => 'application/xml'));
 
     return $this->render('sitemap/sitemap.xml.twig', array(
       'pages' => $pages,
-      'blogArticles' => $blogArticles
     ), $response);
   }
 

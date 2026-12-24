@@ -21,15 +21,4 @@
     {% endif %}
   {% endfor %}
 
-  {% set locale = app.request.locale %}
-  {% for article in blogArticles %}
-    {% if article.getSeoRobotsByLocale(locale) == 'INDEX, FOLLOW' %}
-      <url>
-        <loc>{{ url('app_blog_detail', {'id': article.id, 'categorySlug': article.category.getSlugByLocale(locale), 'slug': article.getSlugByLocale(locale)}) }}</loc>
-        <lastmod>{{ article.updated|date('Y-m-d') }}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>1.0</priority>
-      </url>
-    {% endif %}
-  {% endfor %}
 </urlset>

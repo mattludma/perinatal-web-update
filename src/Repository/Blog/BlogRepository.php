@@ -3,8 +3,6 @@
 namespace App\Repository\Blog;
 
 use App\Entity\Blog\BlogArticle;
-use App\Helper\Paginator;
-use App\Model\Blog\BlogSearch;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Persistence\ManagerRegistry;
 
@@ -19,41 +17,6 @@ class BlogRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, BlogArticle::class);
-    }
-
-    public function findBySearch(BlogSearch $blogSearch) : Paginator
-    {
-        $queryBuilder = $this->createQueryBuilder('b');
-
-        if($blogSearch->getCategory())
-        {
-            $queryBuilder->andWhere('b.category = :category');
-            $queryBuilder->setParameter('category', $blogSearch->getCategory());
-        }
-
-        $queryBuilder->andWhere('b.enable = true');
-        $queryBuilder->orderBy('b.published', 'DESC');
-
-        $queryBuilder->setFirstResult($blogSearch->getOffset());
-        $queryBuilder->setMaxResults($blogSearch::DEFAULT_LIMIT);
-
-        $blogArticles = $queryBuilder->getQuery()->getResult();
-
-        if(empty($blogArticles)) {
-            $queryBuilder->setFirstResult($blogSearch::DEFAULT_OFFSET);
-            $blogArticles = $queryBuilder->getQuery()->getResult();
-        }
-
-        $totalBlogArticles  = $queryBuilder->select('count(b)')
-            ->setMaxResults(null)
-            ->setFirstResult(null)
-            ->getQuery()->getSingleScalarResult();
-
-        if ($totalBlogArticles <= $blogSearch::DEFAULT_LIMIT) {
-            $queryBuilder->setFirstResult($blogSearch::DEFAULT_OFFSET);
-        }
-
-        return new Paginator($blogArticles, $totalBlogArticles, $blogSearch->getLimit(), $blogSearch->getOffset());
     }
 
     public function findNext(BlogArticle $blogArticle)
