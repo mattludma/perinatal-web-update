@@ -4,7 +4,7 @@ namespace App\Repository\Content;
 
 use App\Entity\Content\FrequentlyAskedQuestion;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @method FrequentlyAskedQuestion|null find($id, $lockMode = null, $lockVersion = null)

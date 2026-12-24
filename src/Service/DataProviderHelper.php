@@ -66,7 +66,7 @@ class DataProviderHelper implements IteratorAggregate
   /**
    * @inheritDoc
    */
-  public function getIterator()
+  public function getIterator(): Traversable
   {
     return new ArrayDataProviderHelper($this->data, 0, $this->selectedLanguage);
   }

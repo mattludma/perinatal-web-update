@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "symfony-php83",
+      "runtimeExecutable": "symfony",
+      "runtimeArgs": ["serve", "--no-tls", "--port=8123"],
+      "port": 8123
+    }
+  ]
+}

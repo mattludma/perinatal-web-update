@@ -6,7 +6,7 @@ use App\Entity\Component;
 use App\Entity\Menu;
 use App\Entity\MenuItem;
 use App\Service\ComponentManager;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RouterInterface;

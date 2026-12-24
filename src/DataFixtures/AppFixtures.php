@@ -25,7 +25,7 @@ use App\Service\Component\Homepage\TwoColumnTextBlockWithList;
 use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Persistence\ObjectManager;
+use Doctrine\Persistence\ObjectManager;
 use Symfony\Bundle\FrameworkBundle\Templating\Helper\AssetsHelper;
 use Symfony\Component\Asset\Packages;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;

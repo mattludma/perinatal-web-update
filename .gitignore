@@ -36,3 +36,5 @@ public/build/img/*
 
 /.env
 *perinatal-web-update.zip
+
+/composer.phar

@@ -4,7 +4,7 @@ namespace App\Repository\Blog;
 
 use App\Entity\Blog\BlogArticle;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @method BlogArticle|null find($id, $lockMode = null, $lockVersion = null)

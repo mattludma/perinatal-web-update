@@ -1,3 +1,23 @@
+# tl;dr
+
+Run web locally:
+
+```sh
+symfony serve --no-tls --port=8123
+```
+
+Rebuild CSS/JS:
+
+```sh
+gulp code
+```
+
+Reinstall dependencies:
+
+```sh
+php composer.phar install
+```
+
 # coders-devstack
 
 ## ERROR
@@ -11,11 +31,15 @@
 
 ## How to run this procjet?
 
-Make sure you are using Node 22.21 and PHP 7.4.x.
+Make sure you are using Node 22.21, PHP 8.3.x and Composer 2.
+
+PHP extensions needed: curl, fileinfo, gd, intl, mbstring, exif, openssl, pdo_mysql, zip.
+
+Symfony 4.4 is end-of-life, so Composer 2 blocks `composer update` because of open security advisories; use `composer update --no-security-blocking` (plain `composer install` works).
 
 Install symfony CLI https://symfony.com/download - this depending on your system
 
-make sure your symfony cli using php 7.4 by running this command: `symfony local:php:list`
+make sure your symfony cli using php 8.3 by running this command: `symfony local:php:list`
 
 Run: `composer install`
 

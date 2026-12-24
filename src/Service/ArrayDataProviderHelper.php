@@ -12,13 +12,14 @@ class ArrayDataProviderHelper extends \ArrayIterator
   /**
    * ArrayDataProviderHelper constructor.
    */
-  public function __construct($array = array(), $flags = 0, string $selectedLanguage)
+  public function __construct($array = array(), $flags = 0, string $selectedLanguage = '')
   {
     parent::__construct($array, $flags);
 
     $this->selectedLanguage = $selectedLanguage;
   }
 
+  #[\ReturnTypeWillChange]
   public function current()
   {
     $current = parent::current();
@@ -30,6 +31,7 @@ class ArrayDataProviderHelper extends \ArrayIterator
     return $current;
   }
 
+  #[\ReturnTypeWillChange]
   public function offsetGet($index)
   {
     $offset = parent::offsetGet($index);

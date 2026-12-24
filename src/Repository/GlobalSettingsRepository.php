@@ -5,7 +5,7 @@ namespace App\Repository;
 use App\Entity\Component;
 use App\Entity\GlobalSettings;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * @method GlobalSettings|null find($id, $lockMode = null, $lockVersion = null)
