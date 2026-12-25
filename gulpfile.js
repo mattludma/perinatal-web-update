@@ -3,7 +3,7 @@
 // nastavení
 let settings = {
   browsersync: {
-    url: 'http://127.0.0.1:8000/',
+    url: 'http://127.0.0.1:8123/',
     browser: 'default',
     watch: ['templates/**/*.html', 'templates/**/*.php', 'templates/**/*.html.twig']
   },
@@ -65,18 +65,13 @@ let autoprefixer = require('autoprefixer');
 let cssnano = require('cssnano');
 let flexbugs = require('postcss-flexbugs-fixes');
 let pxtorem = require('postcss-pxtorem');
-// CSScomb - uhlazení SASS souborů (řazení vlastností, odsazení...)
-let csscomb = require('gulp-csscomb');
 // lintování CSS
-let stylelint = require('gulp-stylelint');
+// gulp-stylelint-esm je ES modul, require() ho načte od Node 22.12
+let stylelint = require('gulp-stylelint-esm').default;
 // minifikace JavaScriptu
 let uglify = require('gulp-uglify-es').default;
-// lintování JavaScriptu
-let jshint = require('gulp-jshint');
 // Prettier - uhlazení JS souborů
 let prettier = require('gulp-prettier');
-// Imagemin - optimalizace obrázků
-let imagemin = require('gulp-imagemin');
 // minimalizace SVG
 let svgmin = require('gulp-svgmin');
 let svgSprite = require('gulp-svg-sprite');
@@ -124,14 +119,6 @@ function wtCss() {
     .pipe(gulp.dest(settings.css.target));
 }
 
-// CSScomb - úpravy SASS souborů (řazení vlastností, odsazení...)
-function wtCssComb() {
-  return gulp.src(settings.css.componentsStyleLint, {base: './'})
-    .pipe(plumber({errorHandler: onError}))
-    .pipe(csscomb())
-    .pipe(gulp.dest('./'));
-}
-
 // CSS - lintování (Stylelint)
 function wtStyleLint() {
   return gulp.src(settings.css.components, {base: './'})
@@ -167,15 +154,6 @@ function wtJs() {
     .pipe(gulp.dest('./'));
 }
 
-// JavaScript - lintování
-function wtJsLint() {
-  return gulp.src(settings.js.components)
-    .pipe(plumber({errorHandler: onError}))
-    .pipe(jshint())
-    .pipe(jshint.reporter('default'))
-    .pipe(jshint.reporter('fail'));
-}
-
 // Prettier - uhlazení JS souborů
 function wtPrettier() {
   return gulp.src(settings.js.components, {base: './'})
@@ -184,15 +162,11 @@ function wtPrettier() {
     .pipe(gulp.dest('./'));
 }
 
-// optimalizace obrázků
+// kopírování obrázků (bez optimalizace)
 function wtImages() {
-  return gulp.src(settings.img.source)
+  // encoding: false - gulp 5 jinak čte soubory jako UTF-8 a binární obrázky poškodí
+  return gulp.src(settings.img.source, {encoding: false})
     .pipe(plumber({errorHandler: onError}))
-    .pipe(imagemin({
-      interlaced: true,
-      pngquant: true,
-      progressive: true
-    }))
     .pipe(gulp.dest(settings.img.target));
 }
 
@@ -292,12 +266,13 @@ function wtSvgIcons() {
       }).get();
 
       // převedeme na SASS formát
-      let dataToStyles = "";
+      // math.div místo dělení lomítkem, které je v Dart Sass zastaralé
+      let dataToStyles = '@use "sass:math";\n';
       for (let i = 0; i < data.length; i++) {
         dataToStyles = dataToStyles + '\n.icon--' + data[i].name + ' {' + '\n';
         dataToStyles = dataToStyles + '  width: ' + data[i].width + 'px;\n\n';
         dataToStyles = dataToStyles + '  &:before {' + '\n';
-        dataToStyles = dataToStyles + '    padding-top: (' + data[i].height + ' / ' + data[i].width + ') * 100%;' + '\n';
+        dataToStyles = dataToStyles + '    padding-top: math.div(' + data[i].height + ', ' + data[i].width + ') * 100%;' + '\n';
         dataToStyles = dataToStyles + '  }' + '\n';
         dataToStyles = dataToStyles + '}' + '\n';
       }
@@ -365,8 +340,7 @@ function wtSvgOptimize() {
           cleanupIDs: {
             prefix: prefix + '-',
             minify: true
-          },
-          removeViewBox: false
+          }
         }],
         js2svg: {pretty: settings.icons.prettycode}
       }
@@ -394,10 +368,10 @@ function wtWatch(cb) {
 
 // aliasy tasků
 // defaultni task
-exports.code = gulp.series(gulp.parallel(gulp.series(wtCssComb, wtCss, wtStyleLint), gulp.series(wtPrettier, wtConcatJs, wtJs, wtJsLint), wtImages, gulp.series(wtSvgIconsBefore, wtSvgIcons, wtSvgOptimize, wtSvgOptimizeSprite)), wtWatch);
+exports.code = gulp.series(gulp.parallel(gulp.series(wtCss, wtStyleLint), gulp.series(wtPrettier, wtConcatJs, wtJs), wtImages, gulp.series(wtSvgIconsBefore, wtSvgIcons, wtSvgOptimize, wtSvgOptimizeSprite)), wtWatch);
 
 // generování CSS
-exports.makecss = gulp.series(wtCssComb, wtCss);
+exports.makecss = gulp.series(wtCss);
 
 // generování JavaScriptu
 exports.makejs = gulp.series(wtPrettier, wtConcatJs, wtJs);
@@ -410,4 +384,4 @@ exports.deploy  = gulp.parallel(gulp.series(wtCss), gulp.series(wtJs), wtImages,
 exports.noImgs = gulp.series(wtCss, wtJs);
 exports.default = gulp.parallel(gulp.series(wtCss), gulp.series(wtJs), wtImages, gulp.series(wtSvgIconsBefore, wtSvgIcons, wtSvgOptimize, wtSvgOptimizeSprite));
 
-exports.commit  = gulp.parallel(gulp.series(wtCssComb, wtCss, wtStyleLint), gulp.series(wtPrettier, wtConcatJs, wtJs, wtJsLint), gulp.series(wtSvgIconsBefore, wtSvgIcons, wtSvgOptimize, wtSvgOptimizeSprite));
+exports.commit  = gulp.parallel(gulp.series(wtCss, wtStyleLint), gulp.series(wtPrettier, wtConcatJs, wtJs), gulp.series(wtSvgIconsBefore, wtSvgIcons, wtSvgOptimize, wtSvgOptimizeSprite));

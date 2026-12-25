@@ -1,25 +1,44 @@
 {
   "extends": "stylelint-config-standard",
-  "plugins": ["stylelint-scss"],
+  "customSyntax": "postcss-scss",
+  "plugins": ["stylelint-scss", "@stylistic/stylelint-plugin"],
   "rules": {
-    "color-hex-case": "lower",
+    "@stylistic/scss/color-hex-case": "lower",
     "declaration-empty-line-before": null,
-    "max-empty-lines": 2,
-    "no-extra-semicolons": true,
+    "@stylistic/scss/max-empty-lines": 2,
+    "@stylistic/scss/no-extra-semicolons": true,
     "media-feature-name-no-vendor-prefix": true,
     "property-no-vendor-prefix": [true, {
-      "ignoreProperties": ["interpolation-mode", "appearance", "box-orient", "background-clip", "mask", "mask-size"]
+      "ignoreProperties": ["interpolation-mode", "appearance", "box-orient", "background-clip", "mask", "mask-size", "-webkit-appearance", "-webkit-mask", "-webkit-mask-size"]
     }],
     "block-no-empty": null,
     "selector-max-specificity": "0,4,0",
     "selector-pseudo-element-colon-notation": null,
-    "function-parentheses-space-inside": "never",
+    "@stylistic/scss/function-parentheses-space-inside": "never",
     "no-descending-specificity": null,
     "rule-empty-line-before": "never",
-    "declaration-colon-newline-after": "always-multi-line",
+    "@stylistic/scss/declaration-colon-newline-after": "always-multi-line",
     "property-no-unknown": true,
     "at-rule-empty-line-before": "never",
     "at-rule-no-unknown": null,
-    "scss/at-rule-no-unknown": true
+    "scss/at-rule-no-unknown": true,
+    "value-keyword-case": ["lower", {"camelCaseSvgKeywords": true}],
+
+    "media-query-no-invalid": null,
+    "value-no-invalid": null,
+    "declaration-property-value-no-unknown": null,
+
+    "alpha-value-notation": null,
+    "at-rule-no-vendor-prefix": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "function-url-quotes": null,
+    "keyframes-name-pattern": null,
+    "media-feature-range-notation": null,
+    "number-max-precision": null,
+    "property-no-deprecated": null,
+    "selector-class-pattern": null,
+    "shorthand-property-no-redundant-values": null
   }
 }

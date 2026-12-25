@@ -26,8 +26,8 @@ composer install
 | --- | --- | --- |
 | PHP | 8.3.x | with the extensions listed below |
 | Composer | 2.x | |
-| Node.js | 22.x or newer |  |
-| MySQL | 8.0 | |
+| Node.js | 22.22 or newer |  |
+| MariaDB | 13.1 | or MySQL 8.0|
 | Symfony CLI | 5.9 or newer | used as the local web server |
 | Git | any | |
 
@@ -36,13 +36,14 @@ composer install
 Create a `.env` file in the project root (it is ignored by git):
 
 ```dotenv
+#APP_ENV=prod
 APP_ENV=dev
 APP_SECRET=any-long-random-string
 DATABASE_URL=mysql://periuser:peripass@127.0.0.1:3306/peri_schema
 ```
 
 - Use `APP_ENV=prod` to run without the debug toolbar. In `prod` you must clear the cache after every code or template change: `php bin/console cache:clear`.
-- `DATABASE_URL` assumes a local MySQL user `periuser` with password `peripass` and a database `peri_schema`. Create the user in MySQL first; the database itself is created in [Install and run the project](#install-and-run-the-project).
+- `DATABASE_URL` assumes a local MySQL or MariaDB user `periuser` with password `peripass` and a database `peri_schema`. The URL starts with `mysql://` for MariaDB too. Create the user first; the database itself is created in [Install and run the project](#install-and-run-the-project).
 - Values in an optional `.env.local` file override the ones in `.env`.
 
 ## PHP settings
@@ -77,54 +78,37 @@ openssl.cafile = "C:\path\to\cacert.pem"
 
 ## Windows
 
-1. Install [Git](https://git-scm.com/), [Node.js 22](https://nodejs.org/) and [MySQL 8.0](https://dev.mysql.com/downloads/installer/).
-2. Download PHP 8.3 (the "Non Thread Safe" x64 zip) from https://windows.php.net/download, unpack it, add the folder to `PATH`, copy `php.ini-development` to `php.ini` and apply the [PHP settings](#php-settings).
-3. Install the Symfony CLI, for example with [Scoop](https://scoop.sh/): `scoop install symfony-cli`.
-4. Install Composer 2 globally with the installer from https://getcomposer.org/download/.
-5. Check the versions: `php -v`, `composer --version`, `node -v`. `symfony local:php:list` shows which PHP the Symfony CLI will use; it must be 8.3.
+1. Install [Git](https://git-scm.com/), [Node.js 22](https://nodejs.org/) and [MariaDB 13.1](https://mariadb.org/download/) (the MSI installer; it asks you to set a `root` password).
+2. Create the database user. Open the MariaDB command prompt that the installer adds to the Start menu and run this; it asks for the `root` password:
+   ```sh
+   mariadb -uroot -p -e "CREATE USER 'periuser'@'localhost' IDENTIFIED BY 'peripass'; GRANT ALL ON peri_schema.* TO 'periuser'@'localhost';"
+   ```
+3. Download PHP 8.3 (the "Non Thread Safe" x64 zip) from https://windows.php.net/download, unpack it, add the folder to `PATH`, copy `php.ini-development` to `php.ini` and apply the [PHP settings](#php-settings).
+4. Install the Symfony CLI, for example with [Scoop](https://scoop.sh/): `scoop install symfony-cli`.
+5. Install Composer 2 globally with the installer from https://getcomposer.org/download/.
+6. Check the versions: `php -v`, `composer --version`, `node -v`. `symfony local:php:list` shows which PHP the Symfony CLI will use; it must be 8.3.
 
 ## macOS
 
-These steps were written for the PHP 7.4 setup and updated for PHP 8.3; they have not been re-tested on a Mac since the upgrade.
-
-1. Install [Homebrew](https://brew.sh/):
-
+1. Install Homebrew, git, Node.js and PHP 8.3 if not installed already
+2. Install Symfony CLI and Composer 2:
    ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-   (echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> ~/.zprofile
-   eval "$(/opt/homebrew/bin/brew shellenv)"
-   ```
-
-2. Install Git, PHP 8.3, MySQL and the Symfony CLI:
-
-   ```sh
-   brew install git mysql@8.0
-   brew tap shivammathur/php
-   brew install shivammathur/php/php@8.3
    brew install symfony-cli/tap/symfony-cli
+   brew install composer
    ```
-
 3. Put PHP 8.3 on your `PATH` (add the line to `~/.zshrc` to make it permanent):
-
    ```sh
    export PATH="$(brew --prefix php@8.3)/bin:$PATH"
    ```
-
-4. Apply the [PHP settings](#php-settings) in `/opt/homebrew/etc/php/8.3/php.ini`. Homebrew's PHP already ships with most of the extensions and with a certificate bundle.
-5. Install Node.js 22 with [nvm](https://github.com/nvm-sh/nvm):
-
+4. Install MariaDB and create the user. Homebrew's MariaDB logs you in as your macOS user, so no `-uroot` is needed:
    ```sh
-   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-   nvm install 22.21
+   brew install mariadb
+   brew services start mariadb
+   mariadb -e "CREATE USER 'periuser'@'localhost' IDENTIFIED BY 'peripass'; GRANT ALL ON peri_schema.* TO 'periuser'@'localhost';"
    ```
-
-6. Install Composer 2:
-
-   ```sh
-   brew install composer
-   ```
-
-7. Check the versions: `php -v`, `composer --version`, `node -v`. `symfony local:php:list` shows which PHP the Symfony CLI will use; it must be 8.3.
+   MariaDB is used instead of MySQL because Homebrew's prebuilt `mysql@8.0` and `mysql@8.4` did not start (missing `libprotobuf-lite` library, December 2026). MariaDB stores `JSON` columns as `LONGTEXT`, so do not generate new migrations from a MariaDB database.
+5. Apply the [PHP settings](#php-settings) in `/opt/homebrew/etc/php/8.3/php.ini`. Homebrew's PHP already ships with most of the extensions and with a certificate bundle.
+6. Check the versions: `php -v`, `composer --version`, `node -v`. `symfony local:php:list` shows which PHP the Symfony CLI will use; it must be 8.3.
 
 ## Install and run the project
 
@@ -146,11 +130,10 @@ Run these in the project root once the tools above are installed.
 
    `doctrine:fixtures:load` is only available with `APP_ENV=dev`.
 
-3. Install the front-end build tools. `npm ci` installs exactly what `package-lock.json` says, and `.npmrc` disables dependency install scripts, so the image optimizer binaries that `gulp` needs are downloaded explicitly:
+3. Install the front-end build tools. `npm ci` installs exactly what `package-lock.json` says:
 
    ```sh
    npm ci
-   npm rebuild gifsicle mozjpeg optipng-bin --ignore-scripts=false
    ```
 
 4. Start the web server and open http://localhost:8123:
