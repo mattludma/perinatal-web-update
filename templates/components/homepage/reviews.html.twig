@@ -6,8 +6,34 @@
 {#        <small data-aos="fade-down" data-aos-delay="300">Napsali o nás</small>#}
         {% trans %}reviews.title{% endtrans%}
       </h2>
-      <div class="reviews--slider--wrapper">
+      <div class="reviews--slider--wrapper{% if app.request.locale == 'en' %} reviews--slider--wrapper-static{% endif %}">
         <div class="reviews--slider reviews--slider--3">
+          {% if app.request.locale == 'en' %}
+          <a href="https://www.euronews.com/2026/02/02/czech-republic-pioneering-postnatal-support-project-for-families-at-psychosocial-risk-wins" target="_blank" rel="noopener noreferrer" class="reviews--slider--item">
+            <div class="reviews--slider--logo">
+              <img src="{{ asset('build/img/logo-euronews.svg') }}" width="220" alt="Euronews">
+            </div>
+            <div class="reviews--box">
+              <p>Czech Republic: Pioneering postnatal support project for families at psychosocial risk wins award</p>
+            </div>
+          </a>
+          <a href="https://www.euronews.com/2026/02/02/challenges-in-building-a-holistic-perinatal-and-postnatal-protection-system" target="_blank" rel="noopener noreferrer" class="reviews--slider--item">
+            <div class="reviews--slider--logo">
+              <img src="{{ asset('build/img/logo-euronews.svg') }}" width="220" alt="Euronews">
+            </div>
+            <div class="reviews--box">
+              <p>Challenges in building a holistic perinatal and postnatal protection system</p>
+            </div>
+          </a>
+          <a href="https://www.dw.com/en/czechia-systematic-mental-health-support-for-new-mothers/video-80120668" target="_blank" rel="noopener noreferrer" class="reviews--slider--item">
+            <div class="reviews--slider--logo">
+              <img src="{{ asset('build/img/logo-dw.svg') }}" height="48" alt="DW">
+            </div>
+            <div class="reviews--box">
+              <p>Czechia: Systematic mental health support for new mothers</p>
+            </div>
+          </a>
+          {% else %}
           <a href="https://refresher.cz/106699-Riziko-poporodni-deprese-vznika-az-u-ctvrtiny-zen-v-Cesku-Popisujeme-proc-k-nim-dochazi-a-kam-se-obratit?ref=3b1a3934d40c0f" class="reviews--slider--item">
             <div class="reviews--slider--logo">
               <img src="{{ asset('build/img/logo-refresher.svg') }}" width="200" alt="">
@@ -257,6 +283,7 @@
               <p>Psychické problémy žen v těhotenství a po porodu jsou stále tabu. Cestu z deprese nebo úzkosti pomůže najít aplikace</p>
             </div>
           </a>
+          {% endif %}
         </div>
 
         <button class="slick-prev slick-arrow" aria-label="Previous" type="button">

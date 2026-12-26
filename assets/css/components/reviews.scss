@@ -19,6 +19,14 @@
       position: relative;
       margin: 48px 0;
     }
+    // only three items: nothing to scroll while all three are visible
+    &--wrapper-static {
+      @media (min-width: 960px) {
+        .slick-arrow {
+          display: none;
+        }
+      }
+    }
     &--item {
       flex: 0 0 358px;
       max-width: 358px;
