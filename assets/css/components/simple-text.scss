@@ -6,6 +6,13 @@
   h3 {
     margin-top: 64px;
   }
+  &__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 24px 0;
+  }
   @media (max-width: 767px) {
     h3 {
       margin-top: 48px;
