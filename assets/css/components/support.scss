@@ -7,6 +7,10 @@
     font-size: 16px;
     font-weight: 500;
   }
+  &--link {
+    margin: 8px 0 0;
+    font-size: 14px;
+  }
   &--grid {
     display: flex;
     align-items: center;
@@ -17,11 +21,17 @@
       flex: 0 0 180px;
       margin: 15px;
     }
+    > div.support--item-wide {
+      flex-basis: 215px;
+    }
   }
   @media (max-width: 1199px) {
     &--grid {
       > div {
         flex: 0 0 140px;
+      }
+      > div.support--item-wide {
+        flex-basis: 155px;
       }
     }
   }
@@ -30,12 +40,18 @@
       > div {
         flex-basis: 160px;
       }
+      > div.support--item-wide {
+        flex-basis: 220px;
+      }
     }
   }
   @media (max-width: 959px) {
     &--grid {
       > div {
         flex-basis: 130px;
+      }
+      > div.support--item-wide {
+        flex-basis: 190px;
       }
     }
   }
