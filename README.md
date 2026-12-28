@@ -10,6 +10,11 @@ Webpage https://perinatal.cz is currently for education purposes only, app was m
 
 # tl;dr
 
+Reinstall dependencies before local development:
+
+```sh
+composer install
+```
 Run web locally:
 
 ```sh
@@ -28,8 +33,3 @@ Reinstall dependencies before deploying:
 composer install --no-dev --optimize-autoloader --no-scripts
 ```
 
-Reinstall dependencies after deploying:
-
-```sh
-composer install
-```
