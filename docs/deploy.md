@@ -49,14 +49,24 @@ DATABASE_URL=mysql://<db_user>:<db_password>@127.0.0.1:3306/<db_name>
 
 Run these in the project root:
 
-1. Build the CSS, JavaScript, images and icons into `public/build`:
+1. If the CSS, JavaScript or icons changed since the last deployment, raise the version numbers at the top of `templates/base.html.twig`. Without this, visitors keep seeing the old files from their browser cache.
+
+   ```twig
+   {% set dumpCSS = '34' %}  {# styles.css #}
+   {% set dumpJS = '34' %}   {# scripts.js #}
+   {% set dumpSVG = '34' %}  {# icons.svg #}
+   ```
+
+   The number is added to the file's URL (`styles.css?v=34`), so a new number makes browsers download the file again.
+
+2. Build the CSS, JavaScript, images and icons into `public/build`:
 
    ```sh
    npm ci
    npx gulp deploy
    ```
 
-2. Install the PHP dependencies without the development packages. `--no-scripts` skips the cache clear, which would fail locally with `APP_ENV=dev` once the development packages are gone:
+3. Install the PHP dependencies without the development packages. `--no-scripts` skips the cache clear, which would fail locally with `APP_ENV=dev` once the development packages are gone:
 
    ```sh
    composer install --no-dev --optimize-autoloader --no-scripts
@@ -67,7 +77,6 @@ Run these in the project root:
 ## 4. Copy the files
 
 Copy these folders and files from your local machine to the `public_html` folder on the web hosting. To speed it up, upload them as one zip and unpack it in the File Manager.
-
 - `bin`
 - `config`
 - `migrations`
@@ -87,9 +96,11 @@ Back up the database in phpMyAdmin (Export), then connect over SSH, go to `publi
 ```sh
 ssh -p 65002 <user>@<ip>
 cd domains/<your-domain>/public_html
+php -v
+# if the PHP version is not 8.3, "/opt/alt/php83/usr/bin/php" should be used instead of "php"
 #php bin/console doctrine:migrations:status
-/opt/alt/php83/usr/bin/php bin/console doctrine:migrations:migrate
-/opt/alt/php83/usr/bin/php bin/console cache:clear
+php bin/console doctrine:migrations:migrate
+php bin/console cache:clear
 ```
 
 
